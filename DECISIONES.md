@@ -86,9 +86,9 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 - **Tema:** pruebas | rendimiento
 - **Contexto:** Deben probarse reglas, seguridad, concurrencia, p95 y accesibilidad.
 - **Alternativas consideradas:** pruebas solo de funciones no atraviesan HTTP/DB; prueba de integración con WebTestClient cubre el corte; carga con 50 llamadas dentro de la suite ofrece una señal reproducible, aunque no un benchmark de producción.
-- **Decisión:** 8 pruebas de integración Spring; una mide 50 cotizaciones concurrentes; 6 pruebas Angular cubren sesión visible, validación, request y reintento, limpieza tras constitución, certificado y axe. Base de pruebas H2 en memoria, separada del archivo local.
+- **Decisión:** 9 pruebas de integración Spring; dos miden p95 de 50 cotizaciones y constituciones concurrentes; 6 pruebas Angular cubren sesión visible, validación, request y reintento, limpieza tras constitución, certificado y axe. Base de pruebas H2 en memoria, separada del archivo local.
 - **Por qué:** Cubre reglas críticas con poco setup y un único comando raíz.
-- **Consecuencias y trade-offs:** La última ejecución completa midió p50 70,6 ms, p95 92,4 ms y máximo 99,8 ms tras cinco solicitudes de calentamiento, por debajo del objetivo de 150 ms. Una corrida anterior midió p95 211,7 ms; la variación puede depender de la carga del equipo (por ejemplo, DBeaver abierto), pero no se ha aislado experimentalmente. H2 en memoria y 50 solicitudes concurrentes dan una señal local, no un benchmark de producción ni incluyen concurrencia de constituciones.
+- **Consecuencias y trade-offs:** Las últimas mediciones en H2 con 50 solicitudes concurrentes y cinco calentamientos dieron cotización p50/p95/máximo 70,6/92,4/99,8 ms (objetivo 150 ms) y constitución 55,3/97,6/105,2 ms (objetivo 300 ms). Una corrida previa de cotización llegó a p95 211,7 ms; la variación puede depender de carga del equipo, sin aislamiento experimental. Son señales locales, no un benchmark del motor productivo.
 - **Dónde se ve:** `server/src/test`, `client/src/app/app.component.spec.ts`, `test-all.cmd`.
 
 ## Lo que dejé fuera y por qué
@@ -96,7 +96,7 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 - «Mis CDT» paginado con valor causado, por orden del enunciado; queda especificado en `GUIA-EXTENSION.md`.
 - Una consulta no persistente de simulación para no crear filas por cada cambio; se acepta la consecuencia para mantener una respuesta canónica desde API.
 - Seguridad productiva, observabilidad, limpieza de cotizaciones vencidas, publicación administrativa de tasas/festivos, despliegue cloud e integración real de calendario/auth, porque exceden el corte y el tiempo.
-- Validación manual completa de accesibilidad en Edge/Firefox/tecnología asistiva; axe automatizado pasó en ChromeHeadless.
+- Revisión visual en Chrome y Edge; Firefox no se pudo revisar por una limitación de la herramienta de control. Falta una evaluación manual completa de accesibilidad con teclado y tecnología asistiva; axe automatizado pasó en ChromeHeadless.
 
 ## Si tuviera más tiempo
 

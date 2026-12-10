@@ -77,6 +77,28 @@ class CdtServiceTest {
     return client.post().uri("/v1/cdts/cotizaciones").bodyValue(Map.of("cuentaOrigen","3201004417","monto",5_000_000,"plazoDias",120,"pagoAlVencimiento","ABONO_CUENTA"))
       .retrieve().toBodilessEntity().map(response->{if(!response.getStatusCode().is2xxSuccessful())throw new IllegalStateException("HTTP "+response.getStatusCode());return (System.nanoTime()-started)/1_000_000d;});
   }
+
+  @Test void medicionP95DeConstitucionConCincuentaSolicitudesConcurrentes() {
+    db.sql("INSERT INTO cuenta(numero,cliente_id,tipo,estado,saldo) SELECT '9900000001','PERF-001','AHORROS','ACTIVA',100000000 WHERE NOT EXISTS (SELECT 1 FROM cuenta WHERE numero='9900000001')")
+      .fetch().rowsUpdated().block(Duration.ofSeconds(3));
+    WebClient client=WebClient.builder().baseUrl("http://127.0.0.1:"+port).defaultHeader("X-Cliente-Id","PERF-001").build();
+    List<String> ids=new ArrayList<>();
+    for(int i=0;i<55;i++){
+      Map result=quote("PERF-001","9900000001",1_000_000,120).expectStatus().isCreated().expectBody(Map.class).returnResult().getResponseBody();
+      ids.add((String)result.get("id"));
+    }
+    for(int i=0;i<5;i++)timedConstitution(client,ids.get(i)).block(Duration.ofSeconds(5));
+    List<Double> measurements=Flux.fromIterable(ids.subList(5,55)).flatMap(id->timedConstitution(client,id),50).collectList().block(Duration.ofSeconds(45));
+    assertNotNull(measurements);assertEquals(50,measurements.size());
+    double[] ms=measurements.stream().mapToDouble(Double::doubleValue).toArray();Arrays.sort(ms);double p95=ms[47];
+    System.out.printf("50 constituciones HTTP concurrentes (WebClient): p50=%.1fms p95=%.1fms max=%.1fms objetivo_p95<=300ms resultado=%s%n",ms[24],p95,ms[49],p95<=300?"cumplido":"superado");
+  }
+
+  private Mono<Double> timedConstitution(WebClient client,String id){
+    long started=System.nanoTime();
+    return client.post().uri("/v1/cdts/{id}/constitucion",id).retrieve().toBodilessEntity()
+      .map(response->{if(!response.getStatusCode().is2xxSuccessful())throw new IllegalStateException("HTTP "+response.getStatusCode());return (System.nanoTime()-started)/1_000_000d;});
+  }
   @Test void constitucionesSimultaneasDelMismoCdtDebitanUnaSolaVez() throws Exception {
     var quoted=quote("P-1001","3201004417",1_000_000,120).expectStatus().isCreated().expectBody(Map.class).returnResult().getResponseBody();String id=(String)quoted.get("id");var pool=Executors.newFixedThreadPool(2);
     try {var a=pool.submit(()->http.post().uri("/v1/cdts/{id}/constitucion",id).header("X-Cliente-Id","P-1001").exchange().expectBody(Map.class).returnResult().getStatus().value());var b=pool.submit(()->http.post().uri("/v1/cdts/{id}/constitucion",id).header("X-Cliente-Id","P-1001").exchange().expectBody(Map.class).returnResult().getStatus().value());int[] codes={a.get(),b.get()};Arrays.sort(codes);assertArrayEquals(new int[]{200,201},codes);} finally {pool.shutdownNow();}
