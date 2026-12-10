@@ -1,5 +1,5 @@
 # Registro de decisiones — DS-FS-20261209-lyhv
-Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05:00 · Fin: pendiente
+Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05:00 · Fin: 2026-12-10 14:10:42 -05:00
 
 ## Supuestos
 | # | Supuesto | Por qué lo asumí | Qué cambiaría si es falso |
@@ -105,6 +105,7 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 3. Ejecutar carga con p95/p99 y mezcla de constituciones, medir con H2 y PostgreSQL, y probar aislamiento.
 4. Completar el examen manual WCAG con lector de pantalla, teclado, zoom y Firefox/Edge.
 5. Añadir vencimiento/limpieza de cotizaciones huérfanas y una guía de operación.
+
 
 
 
