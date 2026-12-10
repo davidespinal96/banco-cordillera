@@ -1,0 +1,17 @@
+# Riesgos técnicos del corte
+
+| Riesgo | Probabilidad | Impacto | Mitigación propuesta |
+|---|---|---|---|
+| Encabezado `X-Cliente-Id` simulable por el usuario | Alta en producción; aceptada en demo | Crítico: consulta/constitución como otro cliente | Reemplazar por principal autenticado validado por middleware; no aceptar el cliente desde el cuerpo. |
+| H2 local de un nodo | Media para demo, alta si se escala sin reemplazo | Alto: límites de disponibilidad, concurrencia y operación | Migrar a PostgreSQL gestionado; mantener transacciones, índices, backup y pruebas de carga/aislamiento. |
+| Cotización por cambio del formulario genera filas huérfanas | Alta durante edición | Medio: crece la tabla y la secuencia; más I/O | Desacoplar simulación no persistente de emisión de cotización; limpiar vencidas con política auditable. |
+| Tasas y festivos en constante y sin identificador de publicación | Media | Alto: tasa/calendario desactualizados puede cambiar divulgación | Cargar catálogo versionado con effectiveAt/ID y calendario con horizonte; persistir la versión asociada al CDT. |
+| Cálculo con `Math.pow` en coma flotante | Baja para importes actuales, sube con mayor rango/plazo | Medio: desviación de un peso por precisión | Definir escala/método con Finanzas; implementar decimal de alta precisión y pruebas de límites con valores de referencia. |
+| No hay expiración/limpieza automática de cotizaciones | Alta con uso continuo | Medio: tablas y referencias crecen | Job de retención que conserve eventos requeridos y borre/archiva vencidas según política. |
+| Ausencia de mecanismo de idempotencia adicional del cliente | Baja en constitución dado ID persistido | Medio: timeout de respuesta puede dejar dudas de UX | Mantener constitución idempotente por ID; añadir clave de idempotencia y consulta de estado en canales distribuidos. |
+| No se midió p95 de constitución bajo 50 solicitudes concurrentes | Media | Alto: puede incumplirse objetivo de 300 ms con contención real | Añadir escenario de carga de constituciones para múltiples/same account, en PostgreSQL y en perfil de hardware objetivo. |
+| axe automático no sustituye evaluación humana WCAG | Media | Alto para algunas personas usuarias | Recorrer con teclado y lector de pantalla; verificar foco, zoom, contraste y Firefox/Edge con checklist WCAG 2.2 AA. |
+| Sin telemetría/alertas de negocio y de DB | Alta fuera del laboratorio | Alto: detección tardía y difícil diagnóstico | Métricas de latencia/colas/errores sin PII, trazas con IDs técnicos, dashboards y alertas por tasa de 4xx/5xx. |
+| Certificado se simula con secuencia local | Baja para prueba; alta en multi-instancia distribuida | Alto: colisión/reutilización tras restauración | Emisión desde secuencia compartida/servicio documental y prueba de recuperación de backup. |
+
+| Variabilidad de la prueba p95 entre corridas | Media en equipos compartidos | Alto si se toma una muestra como garantía | El test calienta conexiones, mide latencias individuales y corre en el pipeline objetivo; observar p95 en varias corridas y en el motor productivo. |
