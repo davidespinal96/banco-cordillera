@@ -106,3 +106,14 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 4. Completar el examen manual WCAG con lector de pantalla, teclado, zoom y Firefox/Edge.
 5. Añadir vencimiento/limpieza de cotizaciones huérfanas y una guía de operación.
 
+
+## Seguimiento posterior a la prueba
+
+### D-10 Separación de responsabilidades en Java
+- **Tema:** arquitectura | mantenibilidad
+- **Contexto:** El primer corte agrupó el arranque, modelos, servicio, controlador y errores en CdtApplication.java.
+- **Alternativas consideradas:** Mantener un único archivo reduce navegación inicial pero mezcla responsabilidades y dificulta cambios; separar por responsabilidad añade archivos y facilita ubicar, revisar y probar cada parte.
+- **Decisión:** Separar el arranque en CdtApplication.java, modelos en CdtModels.java, lógica en CdtService.java, endpoints en CdtController.java y errores en ApiException.java/ApiErrors.java.
+- **Por qué:** La estructura por responsabilidad es más fácil de mantener y extender. La concentración original fue un atajo por tiempo, no una decisión técnica deliberada.
+- **Consecuencias y trade-offs:** Aumenta el número de archivos sin cambiar el comportamiento observable; la compilación de fuentes y pruebas se verificó después del movimiento.
+- **Dónde se ve:** server/src/main/java/co/cordillera/cdt/.
