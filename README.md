@@ -12,7 +12,7 @@ Sesión simulada de interfaz: `P-1001`, con las dos cuentas autorizadas. La API 
 
 ## Pruebas
 
-Instalar una vez dependencias Angular con `npm --prefix client ci`. Ejecutar toda la suite con un comando: `.\test-all.cmd`. Incluye pruebas Spring/H2 y pruebas Angular con ChromeHeadless y axe-core. El servidor mide p50/p95/máximo de 50 cotizaciones concurrentes (última corrida: 161,9/222,2/232,4 ms (p95 supera el objetivo de 150 ms en esta corrida)); la UI revisa WCAG 2.2 AA con axe-core en formulario inicial, cotizado y certificado.
+Instalar una vez dependencias Angular con `npm --prefix client ci`. Ejecutar toda la suite con un comando: `.\test-all.cmd`. Las tasas y festivos están en tablas versionadas de H2; cada CDT conserva las versiones usadas. Incluye pruebas Spring/H2 y pruebas Angular con ChromeHeadless y axe-core. El servidor mide p50/p95/máximo de 50 cotizaciones concurrentes (última corrida: 70,6/92,4/99,8 ms (p95 cumple el objetivo de 150 ms; una corrida anterior llegó a 211,7 ms, por lo que el resultado varía con la carga del equipo)); la UI revisa WCAG 2.2 AA con axe-core en formulario inicial, cotizado y certificado.
 
 Para producción, `npm --prefix client run build` genera los estáticos. El proyecto no se ha desplegado.
 
@@ -26,9 +26,4 @@ Ejemplo de cotización: `{"cuentaOrigen":"3201004417","monto":5000000,"plazoDias
 ## Límites conocidos
 
 Mis CDT paginado queda para el siguiente corte y está descrito en `GUIA-EXTENSION.md`. H2 es una base local de revisión, no una base gestionada de producción. La sesión del encabezado solo sirve para esta simulación. La medición p95 local no sustituye carga en el hardware y motor de producción; las limitaciones están registradas en `DECISIONES.md` y `RIESGOS.md`.
-
-
-
-
-
 

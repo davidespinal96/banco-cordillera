@@ -50,10 +50,10 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 - **Tema:** datos | otro
 - **Contexto:** La tasa depende del plazo y del tramo de monto; vencimientos no hábiles avanzan al siguiente día hábil colombiano.
 - **Alternativas consideradas:** consultar calendario externo por cotización agrega latencia y dependencia; descargar tasas al navegador reproduce el incidente de discrepancia; tablas locales permiten responder desde la versión publicada cargada.
-- **Decisión:** La tasa se decide en servidor usando los cuatro tramos del enunciado; se calculan fechas con zona fija UTC−5 y lista de festivos versionada en código; rendimiento y retención se truncan al peso.
+- **Decisión:** Las publicaciones de tasas y calendarios se guardan en tablas versionadas (tasa_publicacion, tasa_cdt, calendario_publicacion, festivo). La cotización selecciona la publicación vigente a su instante de creación, calcula fechas en UTC−5 y trunca rendimiento y retención al peso.
 - **Por qué:** El banco entrega una única fuente de verdad al usuario y no necesita una llamada externa para el calendario.
-- **Consecuencias y trade-offs:** La lista de festivos tiene cobertura solo hasta julio de 2028 y la tasa no guarda explícitamente la hora/ID de la publicación. Antes de extender el horizonte se debe versionar el calendario y la publicación de Tesorería.
-- **Dónde se ve:** `CdtService.HOLIDAYS`, `rate`, `calculate`, campos persistidos en `cdt`.
+- **Consecuencias y trade-offs:** El CDT guarda las versiones de tasa y calendario utilizadas para reproducir la decisión. La cobertura del calendario semilla llega hasta julio de 2028; al extenderla se debe cargar una nueva versión con sus fechas de vigencia. Las referencias se cargan en data.sql; todavía no hay interfaz administrativa para publicar cambios.
+- **Dónde se ve:** schema.sql, data.sql, CdtService.quote, calendar y columnas de versión en cdt.
 
 ### D-06 Identidad y datos sensibles
 - **Tema:** seguridad
@@ -86,32 +86,23 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 - **Tema:** pruebas | rendimiento
 - **Contexto:** Deben probarse reglas, seguridad, concurrencia, p95 y accesibilidad.
 - **Alternativas consideradas:** pruebas solo de funciones no atraviesan HTTP/DB; prueba de integración con WebTestClient cubre el corte; carga con 50 llamadas dentro de la suite ofrece una señal reproducible, aunque no un benchmark de producción.
-- **Decisión:** 7 pruebas de integración Spring; una mide 50 cotizaciones concurrentes; 6 pruebas Angular cubren sesión visible, validación, request y reintento, limpieza tras constitución, certificado y axe. Base de pruebas H2 en memoria, separada del archivo local.
+- **Decisión:** 8 pruebas de integración Spring; una mide 50 cotizaciones concurrentes; 6 pruebas Angular cubren sesión visible, validación, request y reintento, limpieza tras constitución, certificado y axe. Base de pruebas H2 en memoria, separada del archivo local.
 - **Por qué:** Cubre reglas críticas con poco setup y un único comando raíz.
-- **Consecuencias y trade-offs:** p95 observado en la última ejecución completa 222,2 ms (p50 161,9 ms, máximo 232,4 ms), tras combinar lectura de cuenta/secuencia, configurar pool máximo 50 y calentar cinco solicitudes; corridas anteriores optimizadas variaron entre 88 y 222 ms, así que este resultado supera el objetivo y el cumplimiento no es consistente en el equipo compartido; es una medición puntual local, sin navegador y sin concurrencia de constituciones a escala productiva.
+- **Consecuencias y trade-offs:** La última ejecución completa midió p50 70,6 ms, p95 92,4 ms y máximo 99,8 ms tras cinco solicitudes de calentamiento, por debajo del objetivo de 150 ms. Una corrida anterior midió p95 211,7 ms; la variación puede depender de la carga del equipo (por ejemplo, DBeaver abierto), pero no se ha aislado experimentalmente. H2 en memoria y 50 solicitudes concurrentes dan una señal local, no un benchmark de producción ni incluyen concurrencia de constituciones.
 - **Dónde se ve:** `server/src/test`, `client/src/app/app.component.spec.ts`, `test-all.cmd`.
 
 ## Lo que dejé fuera y por qué
 
 - «Mis CDT» paginado con valor causado, por orden del enunciado; queda especificado en `GUIA-EXTENSION.md`.
 - Una consulta no persistente de simulación para no crear filas por cada cambio; se acepta la consecuencia para mantener una respuesta canónica desde API.
-- Seguridad productiva, observabilidad, limpieza de cotizaciones vencidas, tabla versionada de tasas/festivos, despliegue cloud e integración real de calendario/auth, porque exceden el corte y el tiempo.
+- Seguridad productiva, observabilidad, limpieza de cotizaciones vencidas, publicación administrativa de tasas/festivos, despliegue cloud e integración real de calendario/auth, porque exceden el corte y el tiempo.
 - Validación manual completa de accesibilidad en Edge/Firefox/tecnología asistiva; axe automatizado pasó en ChromeHeadless.
 
 ## Si tuviera más tiempo
 
 1. Separar simulación y emisión de cotización, y guardar el ID de publicación de la tasa.
-2. Añadir pruebas de expiración con reloj controlado y leer de nuevo la cuenta tras reinicio del proceso.
+2. Añadir una interfaz/proceso operativo para publicar versiones de tasas y calendarios, con validación de cobertura y auditoría; añadir pruebas de expiración con reloj controlado y leer de nuevo la cuenta tras reinicio del proceso.
 3. Ejecutar carga con p95/p99 y mezcla de constituciones, medir con H2 y PostgreSQL, y probar aislamiento.
 4. Completar el examen manual WCAG con lector de pantalla, teclado, zoom y Firefox/Edge.
 5. Añadir vencimiento/limpieza de cotizaciones huérfanas y una guía de operación.
-
-
-
-
-
-
-
-
-
 
