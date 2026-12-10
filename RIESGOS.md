@@ -5,7 +5,7 @@
 | Encabezado `X-Cliente-Id` simulable por el usuario | Alta en producción; aceptada en demo | Crítico: consulta/constitución como otro cliente | Reemplazar por principal autenticado validado por middleware; no aceptar el cliente desde el cuerpo. |
 | H2 local de un nodo | Media para demo, alta si se escala sin reemplazo | Alto: límites de disponibilidad, concurrencia y operación | Migrar a PostgreSQL gestionado; mantener transacciones, índices, backup y pruebas de carga/aislamiento. |
 | Cotización por cambio del formulario genera filas huérfanas | Alta durante edición | Medio: crece la tabla y la secuencia; más I/O | Desacoplar simulación no persistente de emisión de cotización; limpiar vencidas con política auditable. |
-| Tasas y festivos en constante y sin identificador de publicación | Media | Alto: tasa/calendario desactualizados puede cambiar divulgación | Cargar catálogo versionado con effectiveAt/ID y calendario con horizonte; persistir la versión asociada al CDT. |
+| No existe flujo administrativo para publicar nuevas tasas o calendarios | Media | Alto: una actualización tardía puede dejar referencias vencidas | Definir carga controlada desde Tesorería y fuente oficial de festivos, validar rangos/cobertura antes de activar cada versión y auditar el cambio. |
 | Cálculo con `Math.pow` en coma flotante | Baja para importes actuales, sube con mayor rango/plazo | Medio: desviación de un peso por precisión | Definir escala/método con Finanzas; implementar decimal de alta precisión y pruebas de límites con valores de referencia. |
 | No hay expiración/limpieza automática de cotizaciones | Alta con uso continuo | Medio: tablas y referencias crecen | Job de retención que conserve eventos requeridos y borre/archiva vencidas según política. |
 | Ausencia de mecanismo de idempotencia adicional del cliente | Baja en constitución dado ID persistido | Medio: timeout de respuesta puede dejar dudas de UX | Mantener constitución idempotente por ID; añadir clave de idempotencia y consulta de estado en canales distribuidos. |
@@ -15,3 +15,4 @@
 | Certificado se simula con secuencia local | Baja para prueba; alta en multi-instancia distribuida | Alto: colisión/reutilización tras restauración | Emisión desde secuencia compartida/servicio documental y prueba de recuperación de backup. |
 
 | Variabilidad de la prueba p95 entre corridas | Media en equipos compartidos | Alto si se toma una muestra como garantía | El test calienta conexiones, mide latencias individuales y corre en el pipeline objetivo; observar p95 en varias corridas y en el motor productivo. |
+

@@ -100,7 +100,7 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 
 ## Si tuviera más tiempo
 
-1. Separar simulación y emisión de cotización, y guardar el ID de publicación de la tasa.
+1. Separar la simulación no persistente de la emisión de la cotización aceptada para reducir filas huérfanas.
 2. Añadir una interfaz/proceso operativo para publicar versiones de tasas y calendarios, con validación de cobertura y auditoría; añadir pruebas de expiración con reloj controlado y leer de nuevo la cuenta tras reinicio del proceso.
 3. Ejecutar carga con p95/p99 y mezcla de constituciones, medir con H2 y PostgreSQL, y probar aislamiento.
 4. Completar el examen manual WCAG con lector de pantalla, teclado, zoom y Firefox/Edge.
