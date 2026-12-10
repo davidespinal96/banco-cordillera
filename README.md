@@ -12,7 +12,7 @@ Sesión simulada de interfaz: `P-1001`, con las dos cuentas autorizadas. La API 
 
 ## Pruebas
 
-Instalar una vez dependencias Angular con `npm --prefix client ci`. Ejecutar toda la suite con un comando: `.\test-all.cmd`. Las tasas y festivos están en tablas versionadas de H2; cada CDT conserva las versiones usadas. Incluye pruebas Spring/H2 y pruebas Angular con ChromeHeadless y axe-core. El servidor mide p50/p95/máximo con 50 solicitudes concurrentes: cotización 70,6/92,4/99,8 ms (objetivo 150 ms) y constitución 55,3/97,6/105,2 ms (objetivo 300 ms). La pantalla se revisó visualmente en Chrome y Edge; Firefox no se pudo revisar con la herramienta disponible. axe-core cubre formulario inicial, cotizado y certificado en ChromeHeadless.
+Instalar una vez dependencias Angular con `npm --prefix client ci`. Ejecutar toda la suite con un comando: `.\test-all.cmd`. Las tasas y festivos están en tablas versionadas de H2; cada CDT conserva las versiones usadas. Incluye pruebas Spring/H2 y pruebas Angular con ChromeHeadless y axe-core. El servidor mide p50/p95/máximo con 50 solicitudes concurrentes: cotización 70,6/92,4/99,8 ms (objetivo 150 ms) y constitución 55,3/97,6/105,2 ms (objetivo 300 ms). La pantalla se revisó visualmente en Chrome y Edge; el usuario confirmó que carga en Firefox. axe-core pasó en los estados inicial, cotizado y certificado en ChromeHeadless.
 
 Para producción, `npm --prefix client run build` genera los estáticos. El proyecto no se ha desplegado.
 

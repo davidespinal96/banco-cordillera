@@ -79,7 +79,7 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 - **Alternativas consideradas:** diseño custom con muchos controles aumenta riesgo y tiempo; controles HTML nativos ofrecen teclado y semántica inicial; axe detecta fallos automáticos pero no reemplaza revisión manual.
 - **Decisión:** Una pantalla de controles nativos con etiquetas explícitas, región de sesión que muestra P-1001, errores `aria-live`, alerta general `role=alert`, foco visible y `axe-core` en ChromeHeadless.
 - **Por qué:** Conserva semántica y es verificable en los estados inicial, cotizado y certificado. Tras una constitución, vacía todos los controles y conserva aparte la divulgación aceptada y el certificado.
-- **Consecuencias y trade-offs:** axe no certifica navegación completa, lectores de pantalla, zoom ni contraste percibido; falta revisión manual con NVDA/VoiceOver y navegadores adicionales.
+- **Consecuencias y trade-offs:** axe no certifica navegación completa, lectores de pantalla, zoom ni contraste percibido. El usuario confirmó que la app carga en Firefox; falta una revisión manual completa con NVDA/VoiceOver, zoom y contraste.
 - **Dónde se ve:** `client/src/app/app.component.html`, `styles.css`, `app.component.spec.ts`.
 
 ### D-09 Verificación
@@ -96,7 +96,7 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 - «Mis CDT» paginado con valor causado, por orden del enunciado; queda especificado en `GUIA-EXTENSION.md`.
 - Una consulta no persistente de simulación para no crear filas por cada cambio; se acepta la consecuencia para mantener una respuesta canónica desde API.
 - Seguridad productiva, observabilidad, limpieza de cotizaciones vencidas, publicación administrativa de tasas/festivos, despliegue cloud e integración real de calendario/auth, porque exceden el corte y el tiempo.
-- Revisión visual en Chrome y Edge; Firefox no se pudo revisar por una limitación de la herramienta de control. Falta una evaluación manual completa de accesibilidad con teclado y tecnología asistiva; axe automatizado pasó en ChromeHeadless.
+- Revisión visual en Chrome y Edge; el usuario confirmó que la app carga en Firefox. Falta una evaluación manual completa de accesibilidad con teclado y tecnología asistiva; axe automatizado pasó en ChromeHeadless.
 
 ## Si tuviera más tiempo
 
