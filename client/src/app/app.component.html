@@ -1,0 +1,11 @@
+<main class="shell"><header><p class="eyebrow">BANCO CORDILLERA</p><h1>Abrir CDT digital</h1><p>Simula las condiciones y revísalas antes de constituir.</p></header>
+<form [formGroup]="form" novalidate>
+<label for="cuenta">Cuenta de origen</label><select id="cuenta" formControlName="cuentaOrigen"><option value="3201004417">Ahorros •••• 4417</option><option value="3201007783">Ahorros •••• 7783</option></select>
+<label for="monto">Monto a invertir (COP)</label><input id="monto" type="number" inputmode="numeric" min="1000000" max="500000000" step="1" formControlName="monto" aria-describedby="monto-help monto-error"><small id="monto-help">Entre $1.000.000 y $500.000.000</small><span id="monto-error" class="field-error" aria-live="polite">{{invalid('monto')?'Ingresa un monto entero dentro del rango.':''}}</span>
+<label for="plazo">Plazo en días</label><input id="plazo" type="number" inputmode="numeric" min="30" max="540" step="1" formControlName="plazoDias" aria-describedby="plazo-error"><span id="plazo-error" class="field-error" aria-live="polite">{{invalid('plazoDias')?'Ingresa un plazo entero entre 30 y 540 días.':''}}</span>
+<label for="pago">Al vencimiento</label><select id="pago" formControlName="pagoAlVencimiento"><option value="ABONO_CUENTA">Abonar a la cuenta</option><option value="RENOVACION_AUTOMATICA">Renovación automática</option></select>
+</form>
+@if(error){<p class="error" role="alert">{{error}}</p>}
+@if(quote){<section aria-labelledby="terms-title"><h2 id="terms-title">Condiciones de tu CDT</h2><dl><div><dt>Tasa efectiva anual</dt><dd>{{quote.tasaEA}} %</dd></div><div><dt>Fecha de vencimiento</dt><dd>{{quote.fechaVencimiento}}</dd></div><div><dt>Rendimiento bruto</dt><dd>{{money(quote.rendimientoBruto)}}</dd></div><div><dt>Retención</dt><dd>{{money(quote.retencion)}}</dd></div><div class="total"><dt>Valor neto al vencimiento</dt><dd>{{money(quote.valorNetoVencimiento)}}</dd></div></dl>
+@if(quote.numeroCertificado){<p role="status">CDT constituido. Certificado <strong>{{quote.numeroCertificado}}</strong></p>}@else{<button type="button" (click)="accept()" [disabled]="busy">{{busy?'Constituyendo…':'Acepto las condiciones y constituir CDT'}}</button>}</section>}
+</main>

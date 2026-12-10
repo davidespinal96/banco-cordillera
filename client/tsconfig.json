@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"noImplicitOverride":true,"noImplicitReturns":true,"skipLibCheck":true,"target":"ES2022","moduleResolution":"bundler","module":"preserve","lib":["ES2022","dom"],"experimentalDecorators":true,"useDefineForClassFields":false},"angularCompilerOptions":{"strictInjectionParameters":true,"strictInputAccessModifiers":true,"strictTemplates":true}}
