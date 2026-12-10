@@ -78,7 +78,7 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 - **Contexto:** La pantalla debe alcanzar WCAG 2.2 AA y comunicar errores junto a los campos.
 - **Alternativas consideradas:** diseño custom con muchos controles aumenta riesgo y tiempo; controles HTML nativos ofrecen teclado y semántica inicial; axe detecta fallos automáticos pero no reemplaza revisión manual.
 - **Decisión:** Una pantalla de controles nativos con etiquetas explícitas, región de sesión que muestra P-1001, errores `aria-live`, alerta general `role=alert`, foco visible y `axe-core` en ChromeHeadless.
-- **Por qué:** Conserva semántica y es verificable en los estados inicial, cotizado y certificado. Tras una constitución vacía los controles y conserva aparte la divulgación aceptada y el certificado.
+- **Por qué:** Conserva semántica y es verificable en los estados inicial, cotizado y certificado. Tras una constitución, vacía todos los controles y conserva aparte la divulgación aceptada y el certificado.
 - **Consecuencias y trade-offs:** axe no certifica navegación completa, lectores de pantalla, zoom ni contraste percibido; falta revisión manual con NVDA/VoiceOver y navegadores adicionales.
 - **Dónde se ve:** `client/src/app/app.component.html`, `styles.css`, `app.component.spec.ts`.
 
@@ -88,7 +88,7 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 - **Alternativas consideradas:** pruebas solo de funciones no atraviesan HTTP/DB; prueba de integración con WebTestClient cubre el corte; carga con 50 llamadas dentro de la suite ofrece una señal reproducible, aunque no un benchmark de producción.
 - **Decisión:** 7 pruebas de integración Spring; una mide 50 cotizaciones concurrentes; 6 pruebas Angular cubren sesión visible, validación, request y reintento, limpieza tras constitución, certificado y axe. Base de pruebas H2 en memoria, separada del archivo local.
 - **Por qué:** Cubre reglas críticas con poco setup y un único comando raíz.
-- **Consecuencias y trade-offs:** p95 observado en la última ejecución completa 124,2 ms (p50 96,8 ms, máximo 151,9 ms), tras combinar lectura de cuenta/secuencia, configurar pool máximo 50 y calentar cinco solicitudes; las corridas anteriores sin esa optimización variaron entre 79 y 320 ms, así que la señal es de desarrollo y requiere varias corridas en el hardware objetivo; es una medición puntual local, sin navegador y sin concurrencia de constituciones a escala productiva.
+- **Consecuencias y trade-offs:** p95 observado en la última ejecución completa 222,2 ms (p50 161,9 ms, máximo 232,4 ms), tras combinar lectura de cuenta/secuencia, configurar pool máximo 50 y calentar cinco solicitudes; corridas anteriores optimizadas variaron entre 88 y 222 ms, así que este resultado supera el objetivo y el cumplimiento no es consistente en el equipo compartido; es una medición puntual local, sin navegador y sin concurrencia de constituciones a escala productiva.
 - **Dónde se ve:** `server/src/test`, `client/src/app/app.component.spec.ts`, `test-all.cmd`.
 
 ## Lo que dejé fuera y por qué
@@ -105,6 +105,9 @@ Inicio: 2026-12-10 13:31:13 -05:00 · Fin de la Parte 1: 2026-12-10 13:55:11 -05
 3. Ejecutar carga con p95/p99 y mezcla de constituciones, medir con H2 y PostgreSQL, y probar aislamiento.
 4. Completar el examen manual WCAG con lector de pantalla, teclado, zoom y Firefox/Edge.
 5. Añadir vencimiento/limpieza de cotizaciones huérfanas y una guía de operación.
+
+
+
 
 
 

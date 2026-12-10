@@ -21,7 +21,7 @@
     <input id="plazo" type="number" inputmode="numeric" min="30" max="540" step="1" formControlName="plazoDias" aria-describedby="plazo-error">
     <span id="plazo-error" class="field-error" aria-live="polite">{{invalid('plazoDias')?'Ingresa un plazo entero entre 30 y 540 días.':''}}</span>
     <label for="pago">Al vencimiento</label>
-    <select id="pago" formControlName="pagoAlVencimiento">
+    <select id="pago" formControlName="pagoAlVencimiento"><option value="">Selecciona una opción</option>
       <option value="ABONO_CUENTA">Abonar a la cuenta</option>
       <option value="RENOVACION_AUTOMATICA">Renovación automática</option>
     </select>
@@ -60,3 +60,4 @@
     </section>
   }
 </main>
+

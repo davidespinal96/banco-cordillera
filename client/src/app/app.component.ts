@@ -18,7 +18,7 @@ export class AppComponent {
     cuentaOrigen: new FormControl('', {nonNullable:true, validators:[Validators.required]}),
     monto: new FormControl<number|null>(null, [Validators.required, Validators.min(1_000_000), Validators.max(500_000_000), Validators.pattern(/^\d+$/)]),
     plazoDias: new FormControl<number|null>(null, [Validators.required, Validators.min(30), Validators.max(540), Validators.pattern(/^\d+$/)]),
-    pagoAlVencimiento: new FormControl('ABONO_CUENTA', {nonNullable:true, validators:[Validators.required]})
+    pagoAlVencimiento: new FormControl('', {nonNullable:true, validators:[Validators.required]})
   });
   quote: Quote|null = null;
   completed: Quote|null = null;
@@ -51,7 +51,7 @@ export class AppComponent {
       const result=await firstValueFrom(this.http.post<Quote>(`/v1/cdts/${pending.id}/constitucion`,null,{headers:{'X-Cliente-Id':this.session.clienteId}}));
       this.completed=result;
       this.quote=null;
-      this.form.reset({cuentaOrigen:'',monto:null,plazoDias:null,pagoAlVencimiento:'ABONO_CUENTA'},{emitEvent:false});
+      this.form.reset({cuentaOrigen:'',monto:null,plazoDias:null,pagoAlVencimiento:''},{emitEvent:false});
       this.form.markAsPristine(); this.form.markAsUntouched();
     } catch(e) { this.error=this.message(e); }
     finally { this.busy=false; }
@@ -67,3 +67,4 @@ export class AppComponent {
     return 'Ocurrió un error. Intenta de nuevo.';
   }
 }
+
