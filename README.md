@@ -28,3 +28,4 @@ Ejemplo de cotización: `{"cuentaOrigen":"3201004417","monto":5000000,"plazoDias
 Mis CDT paginado queda para el siguiente corte y está descrito en `GUIA-EXTENSION.md`. H2 es una base local de revisión, no una base gestionada de producción. La sesión del encabezado solo sirve para esta simulación. La medición p95 local no sustituye carga en el hardware y motor de producción; las limitaciones están registradas en `DECISIONES.md` y `RIESGOS.md`.
 
 
+
